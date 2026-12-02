@@ -24,7 +24,6 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
-    "lighthouse": "^12.8.2",
     "typescript": "^5"
   }
 }

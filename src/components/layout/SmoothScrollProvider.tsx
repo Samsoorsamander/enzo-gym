@@ -43,10 +43,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
     const start = async () => {
       if (cancelled || reduce.matches) return;
-      const [{ default: Lenis }] = await Promise.all([
-        import("lenis"),
-        import("lenis/dist/lenis.css"),
-      ]);
+      // Import Lenis only — CSS is loaded once via globals to avoid Turbopack
+      // HMR thrash from dynamic CSS side-effect imports.
+      const { default: Lenis } = await import("lenis");
       if (cancelled || reduce.matches) return;
 
       instance = new Lenis({

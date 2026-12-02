@@ -1,6 +1,7 @@
 @import "./reset.css";
 @import "./tokens.css";
 @import "./typography.css";
+@import "lenis/dist/lenis.css";
 
 html,
 body {
