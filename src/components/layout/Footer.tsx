@@ -31,7 +31,7 @@ export async function Footer() {
               <p className={styles.demo}>{t("footer.demoCredit")}</p>
             ) : null}
           </div>
-          <nav className={styles.nav} aria-label={t("nav.contact")}>
+          <nav className={styles.nav} aria-label={t("nav.primaryNav")}>
             {mainNav.map((item) => (
               <Link key={item.href} href={item.href}>
                 {t(item.key)}

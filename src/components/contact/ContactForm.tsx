@@ -38,9 +38,11 @@ export function ContactForm() {
       return;
     }
 
-    const subject = encodeURIComponent(`ENZO GYM demo inquiry from ${name}`);
+    const subject = encodeURIComponent(
+      t("mailtoSubject", { name }),
+    );
     const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\n${message}\n\n(This draft was opened from the ENZO GYM demo website.)`,
+      t("mailtoBody", { name, email, message }),
     );
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
     setStatus("draft");

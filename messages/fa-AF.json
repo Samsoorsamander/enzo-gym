@@ -20,7 +20,7 @@
     "joinNow": "همین حالا عضو شوید",
     "exploreGym": "باشگاه را ببینید",
     "skipToContent": "رفتن به محتوا",
-    "primaryNav": "اصلی"
+    "primaryNav": "ناوبری اصلی"
   },
   "locale": {
     "label": "زبان",
@@ -284,6 +284,8 @@
     "socialLabel": "ENZO GYM را دنبال کنید",
     "formTitle": "پیام بفرستید",
     "formDemoNote": "استعلام دمو — برنامه ایمیل شما را باز می‌کند. هیچ پیامی در این سایت ذخیره نمی‌شود.",
+    "mailtoSubject": "استعلام دمو ENZO GYM از {name}",
+    "mailtoBody": "نام: {name}\nایمیل: {email}\n\n{message}\n\n(این پیش‌نویس از وب‌سایت دمو ENZO GYM باز شد. هیچ ارسال بک‌اندی انجام نشد.)",
     "formUnavailable": "فرم تماس در دسترس نیست",
     "formUnavailableBody": "پیام‌رسانی مستقیم هنوز فعال نیست. پس از انتشار تلفن یا واتساپ تماس بگیرید، یا به‌زودی دوباره سر بزنید.",
     "name": "نام",

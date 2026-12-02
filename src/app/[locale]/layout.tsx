@@ -19,6 +19,7 @@ const bebas = Bebas_Neue({
   variable: "--font-bebas",
   display: "swap",
   preload: true,
+  adjustFontFallback: true,
 });
 
 const manrope = Manrope({
@@ -27,6 +28,7 @@ const manrope = Manrope({
   variable: "--font-manrope",
   display: "swap",
   preload: true,
+  adjustFontFallback: true,
 });
 
 const notoArabic = Noto_Naskh_Arabic({
@@ -35,6 +37,7 @@ const notoArabic = Noto_Naskh_Arabic({
   variable: "--font-noto-arabic",
   display: "swap",
   preload: false,
+  adjustFontFallback: true,
 });
 
 export function generateStaticParams() {

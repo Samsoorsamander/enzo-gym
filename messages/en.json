@@ -20,7 +20,7 @@
     "joinNow": "Join Now",
     "exploreGym": "Explore Gym",
     "skipToContent": "Skip to content",
-    "primaryNav": "Primary"
+    "primaryNav": "Primary navigation"
   },
   "locale": {
     "label": "Language",
@@ -284,6 +284,8 @@
     "socialLabel": "Follow ENZO GYM",
     "formTitle": "Send a message",
     "formDemoNote": "Demo inquiry — opens your email client. No messages are stored on this site.",
+    "mailtoSubject": "ENZO GYM demo inquiry from {name}",
+    "mailtoBody": "Name: {name}\nEmail: {email}\n\n{message}\n\n(This draft was opened from the ENZO GYM demo website. No backend submission occurred.)",
     "formUnavailable": "Contact form unavailable",
     "formUnavailableBody": "Direct messaging is not live yet. Reach out by phone or WhatsApp once those details are published, or check back soon.",
     "name": "Name",

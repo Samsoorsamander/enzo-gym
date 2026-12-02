@@ -1,3 +1,18 @@
+.scrollRoot {
+  position: relative;
+}
+
+.stickyViewport {
+  position: relative;
+}
+
+@media (min-width: 900px) {
+  .stickyViewport {
+    position: sticky;
+    top: var(--header-offset);
+  }
+}
+
 .section {
   padding-block: var(--space-section) var(--space-xl);
   overflow: hidden;

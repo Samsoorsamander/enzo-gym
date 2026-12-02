@@ -58,7 +58,8 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
       lenisRef.current = instance;
-      ScrollTrigger.refresh();
+      // Gallery and Reveal ScrollTriggers may have registered before Lenis.
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     };
 
     const schedule = () => {

@@ -3,15 +3,16 @@
 import { useGSAP } from "@gsap/react";
 import { useRef, type ReactNode } from "react";
 import { gsap, registerGsap, ScrollTrigger } from "@/lib/gsap";
+import styles from "./GalleryRail.module.css";
 
 registerGsap();
 
 const DESKTOP_MQ = "(min-width: 900px)";
 
 /**
- * Desktop: converts the horizontal rail into a scrubbed ScrollTrigger sequence.
- * Mobile / reduced-motion: keeps native overflow scroll.
- * Rebinds cleanly on resize across the desktop breakpoint.
+ * Desktop: sticky viewport + scrubbed horizontal rail (no ScrollTrigger pin).
+ * Avoids pin-spacer injection that caused large footer CLS in lab tests.
+ * Mobile / reduced-motion: native overflow scroll.
  */
 export function GalleryRailClient({ children }: { children: ReactNode }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -29,6 +30,7 @@ export function GalleryRailClient({ children }: { children: ReactNode }) {
         tween?.scrollTrigger?.kill();
         tween?.kill();
         tween = null;
+        root.style.removeProperty("height");
         const rail = root.querySelector<HTMLElement>("[data-gallery-rail]");
         if (rail) gsap.set(rail, { clearProps: "transform" });
       };
@@ -39,8 +41,8 @@ export function GalleryRailClient({ children }: { children: ReactNode }) {
         if (!rail) return;
         if (reduceMq.matches || !desktopMq.matches) return;
 
-        const totalScroll = rail.scrollWidth - rail.clientWidth;
-        if (totalScroll <= 0) return;
+        const distance = rail.scrollWidth - rail.clientWidth;
+        if (distance <= 0) return;
 
         const rootStyles = getComputedStyle(document.documentElement);
         const rtl = rootStyles.direction === "rtl";
@@ -50,19 +52,21 @@ export function GalleryRailClient({ children }: { children: ReactNode }) {
           parseFloat(rootStyles.getPropertyValue("--demo-offset")) || 0;
         const headerOffset = headerHeight + demoOffset;
 
+        // Reserve scroll distance up front so the footer does not jump when
+        // animation starts (pin spacers previously caused ~0.37 CLS).
+        root.style.height = `${window.innerHeight + distance}px`;
+
         tween = gsap.to(rail, {
           x: () => {
-            const distance = rail.scrollWidth - rail.clientWidth;
-            return rtl ? distance : -distance;
+            const next = rail.scrollWidth - rail.clientWidth;
+            return rtl ? next : -next;
           },
           ease: "none",
           scrollTrigger: {
             trigger: root,
             start: `top top+=${headerOffset}`,
-            end: () => `+=${rail.scrollWidth - rail.clientWidth}`,
-            pin: true,
+            end: "bottom bottom",
             scrub: 1,
-            anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });
@@ -99,5 +103,9 @@ export function GalleryRailClient({ children }: { children: ReactNode }) {
     { scope: wrap },
   );
 
-  return <div ref={wrap}>{children}</div>;
+  return (
+    <div ref={wrap} className={styles.scrollRoot} data-gallery-root>
+      <div className={styles.stickyViewport}>{children}</div>
+    </div>
+  );
 }
