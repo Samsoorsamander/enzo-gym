@@ -68,3 +68,13 @@ html[dir="rtl"] .button {
 .full {
   width: 100%;
 }
+
+.button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active:not(:disabled) {
+    transform: none;
+  }
+}

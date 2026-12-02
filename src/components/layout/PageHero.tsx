@@ -14,7 +14,12 @@ export async function PageHero({
   return (
     <header className={styles.hero}>
       <div className={styles.media}>
-        <SmartImage id={imageId} fill priority sizes="100vw" />
+        <SmartImage
+          id={imageId}
+          fill
+          priority
+          sizes="(max-width: 768px) 100vw, (max-width: 1440px) 100vw, 1600px"
+        />
         <div className={styles.overlay} />
       </div>
       <div className={styles.content}>

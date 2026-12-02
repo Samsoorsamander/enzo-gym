@@ -19,15 +19,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const locale of locales) {
     for (const path of paths) {
+      const languages = Object.fromEntries(
+        locales.map((code) => [code, `${base}/${code}${path}`]),
+      ) as Record<string, string>;
+      languages["x-default"] = `${base}/en${path}`;
+
       entries.push({
         url: `${base}/${locale}${path}`,
-        lastModified: new Date(),
         changeFrequency: path === "" ? "weekly" : "monthly",
         priority: path === "" ? 1 : 0.7,
         alternates: {
-          languages: Object.fromEntries(
-            locales.map((code) => [code, `${base}/${code}${path}`]),
-          ),
+          languages,
         },
       });
     }

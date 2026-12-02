@@ -38,7 +38,7 @@ export function Header() {
             ENZO <span>GYM</span>
           </Link>
 
-          <nav className={styles.desktopNav} aria-label="Primary">
+          <nav className={styles.desktopNav} aria-label={t("nav.primaryNav")}>
             {mainNav
               .filter((item) => item.href !== "/")
               .map((item) => (

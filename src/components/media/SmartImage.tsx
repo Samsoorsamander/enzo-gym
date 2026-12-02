@@ -9,6 +9,7 @@ type Props = {
   fill?: boolean;
   priority?: boolean;
   sizes?: string;
+  quality?: number;
   className?: string;
   imgClassName?: string;
 };
@@ -18,6 +19,7 @@ export async function SmartImage({
   fill,
   priority,
   sizes = "(max-width: 768px) 100vw, 50vw",
+  quality = 75,
   className,
   imgClassName,
 }: Props) {
@@ -33,6 +35,8 @@ export async function SmartImage({
           alt={alt}
           fill
           priority={priority}
+          fetchPriority={priority ? "high" : "auto"}
+          quality={quality}
           sizes={sizes}
           className={cx(styles.image, imgClassName)}
         />
@@ -48,6 +52,8 @@ export async function SmartImage({
         width={asset.width}
         height={asset.height}
         priority={priority}
+        fetchPriority={priority ? "high" : "auto"}
+        quality={quality}
         sizes={sizes}
         className={cx(styles.image, imgClassName)}
       />

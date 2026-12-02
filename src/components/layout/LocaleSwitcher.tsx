@@ -56,7 +56,7 @@ export function LocaleSwitcher() {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
-        aria-label={t("label")}
+        aria-label={`${t("label")}: ${t(locale)}`}
         onClick={() => setOpen((v) => !v)}
       >
         {t(locale)}

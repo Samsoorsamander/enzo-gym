@@ -19,7 +19,8 @@
     "close": "Close",
     "joinNow": "Join Now",
     "exploreGym": "Explore Gym",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "primaryNav": "Primary"
   },
   "locale": {
     "label": "Language",

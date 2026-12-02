@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { localeAlternates, pageOpenGraph } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { SmartImage } from "@/components/media/SmartImage";
 import { Container } from "@/components/ui/Container";
@@ -22,7 +23,14 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.gallery" });
-  return { title: t("title"), description: t("intro") };
+  const title = t("title");
+  const description = t("intro");
+  return {
+    title,
+    description,
+    alternates: localeAlternates(locale, "/gallery"),
+    openGraph: pageOpenGraph(locale, "/gallery", title, description),
+  };
 }
 
 export default async function GalleryPage({

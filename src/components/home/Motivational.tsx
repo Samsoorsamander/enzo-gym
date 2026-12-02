@@ -9,7 +9,12 @@ export async function Motivational() {
   return (
     <section className={styles.section}>
       <div className={styles.media}>
-        <SmartImage id="motivational-bg" fill sizes="100vw" />
+        <SmartImage
+          id="motivational-bg"
+          fill
+          sizes="(max-width: 768px) 100vw, 100vw"
+          quality={70}
+        />
         <div className={styles.overlay} />
       </div>
       <Reveal>

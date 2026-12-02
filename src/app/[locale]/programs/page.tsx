@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { localeAlternates, pageOpenGraph } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { ProgramsPreview } from "@/components/home/ProgramsPreview";
 
@@ -9,7 +10,14 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.programs" });
-  return { title: t("title"), description: t("intro") };
+  const title = t("title");
+  const description = t("intro");
+  return {
+    title,
+    description,
+    alternates: localeAlternates(locale, "/programs"),
+    openGraph: pageOpenGraph(locale, "/programs", title, description),
+  };
 }
 
 export default async function ProgramsPage({

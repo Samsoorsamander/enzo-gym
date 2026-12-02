@@ -72,9 +72,9 @@ html[dir="rtl"] body {
   place-items: center;
   padding: 0.45rem 1rem;
   text-align: center;
-  background: var(--color-ember);
-  color: var(--color-bone);
+  background: var(--color-ember-deep);
+  color: #fff;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.04em;
 }

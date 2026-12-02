@@ -10,6 +10,7 @@ import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getSiteUrl, site } from "@/content/site";
 import { isRtl, locales, routing } from "@/i18n/routing";
+import { localeAlternates, pageOpenGraph } from "@/lib/seo";
 import "@/styles/globals.css";
 
 const bebas = Bebas_Neue({
@@ -17,18 +18,23 @@ const bebas = Bebas_Neue({
   subsets: ["latin"],
   variable: "--font-bebas",
   display: "swap",
+  preload: true,
 });
 
 const manrope = Manrope({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-manrope",
   display: "swap",
+  preload: true,
 });
 
 const notoArabic = Noto_Naskh_Arabic({
   subsets: ["arabic"],
+  weight: ["400", "600", "700"],
   variable: "--font-noto-arabic",
   display: "swap",
+  preload: false,
 });
 
 export function generateStaticParams() {
@@ -44,9 +50,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "site" });
   const base = getSiteUrl();
   const title = t("name");
-  const description = t("description");
-  const ogLocale =
-    locale === "fa-AF" ? "fa_AF" : locale === "ps" ? "ps" : "en_US";
+  const description = site.isDemo ? t("demoNotice") : t("description");
 
   return {
     metadataBase: new URL(base),
@@ -55,28 +59,8 @@ export async function generateMetadata({
       template: `%s | ${title}`,
     },
     description,
-    alternates: {
-      canonical: `/${locale}`,
-      languages: Object.fromEntries(
-        locales.map((code) => [code, `/${code}`]),
-      ),
-    },
-    openGraph: {
-      title,
-      description,
-      url: `/${locale}`,
-      siteName: title,
-      locale: ogLocale,
-      type: "website",
-      images: [
-        {
-          url: "/og.jpg",
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
-    },
+    alternates: localeAlternates(locale),
+    openGraph: pageOpenGraph(locale, "", title, description),
     twitter: {
       card: "summary_large_image",
       title,
@@ -102,16 +86,17 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
   const messages = await getMessages();
-  const dir = isRtl(locale) ? "rtl" : "ltr";
+  const rtl = isRtl(locale);
+  const dir = rtl ? "rtl" : "ltr";
   const t = await getTranslations({ locale, namespace: "nav" });
   const siteT = await getTranslations({ locale, namespace: "site" });
+  // Bebas stays global for the Latin "ENZO GYM" mark; Arabic font only on RTL locales.
+  const fontClass = rtl
+    ? `${bebas.variable} ${manrope.variable} ${notoArabic.variable}`
+    : `${bebas.variable} ${manrope.variable}`;
 
   return (
-    <html
-      lang={locale}
-      dir={dir}
-      className={`${bebas.variable} ${manrope.variable} ${notoArabic.variable}`}
-    >
+    <html lang={locale} dir={dir} className={fontClass}>
       <body>
         <NextIntlClientProvider messages={messages}>
           <SmoothScrollProvider>

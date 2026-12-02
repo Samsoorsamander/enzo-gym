@@ -23,13 +23,14 @@ export function Hero({ alt }: { alt: string }) {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduce) return;
 
+      // Keep headline/subline visible immediately — LCP is the H1 text.
+      // Animate media + CTAs only so cinematic motion does not delay paint.
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from("[data-hero-media]", { scale: 1.08, duration: 1.6 }, 0)
-        .from(
-          "[data-hero-copy] > *",
-          { y: 36, opacity: 0, duration: 0.9, stagger: 0.12 },
-          0.15,
-        );
+      tl.from("[data-hero-media]", { scale: 1.06, duration: 1.4 }, 0).from(
+        "[data-hero-actions]",
+        { y: 18, opacity: 0, duration: 0.7 },
+        0.2,
+      );
     },
     { scope: root },
   );
@@ -42,16 +43,18 @@ export function Hero({ alt }: { alt: string }) {
           alt={alt}
           fill
           priority
-          sizes="100vw"
-          style={{ objectFit: "cover" }}
+          fetchPriority="high"
+          quality={70}
+          sizes="(max-width: 640px) 100vw, (max-width: 1200px) 100vw, 1600px"
+          style={{ objectFit: "cover", objectPosition: "center 28%" }}
         />
         <div className={styles.overlay} />
       </div>
-      <div className={styles.content} data-hero-copy>
+      <div className={styles.content}>
         <span className={`text-label ${styles.brand}`}>{t("hero.brand")}</span>
         <h1 className={`text-display ${styles.headline}`}>{t("hero.headline")}</h1>
         <p className={styles.subline}>{t("hero.subline")}</p>
-        <div className={styles.actions}>
+        <div className={styles.actions} data-hero-actions>
           <Button href="/membership">{t("nav.joinNow")}</Button>
           <Button href="/facilities" variant="secondary">
             {t("nav.exploreGym")}
