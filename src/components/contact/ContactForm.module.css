@@ -2,6 +2,13 @@
   max-width: 36rem;
 }
 
+.demoNote {
+  margin-block-end: 1rem;
+  color: var(--color-mist);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
 .form {
   display: grid;
   gap: 1rem;

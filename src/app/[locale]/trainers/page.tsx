@@ -23,7 +23,7 @@ export default async function TrainersPage({
 
   return (
     <>
-      <PageHero title={t("title")} intro={t("intro")} imageId="facility-strength" />
+      <PageHero title={t("title")} intro={t("intro")} imageId="trainer-1" />
       <TrainersPreview variant="page" />
     </>
   );

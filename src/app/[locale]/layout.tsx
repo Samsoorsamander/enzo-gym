@@ -1,11 +1,14 @@
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { Bebas_Neue, Manrope, Noto_Naskh_Arabic } from "next/font/google";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { getSiteUrl, site } from "@/content/site";
 import { isRtl, locales, routing } from "@/i18n/routing";
 import "@/styles/globals.css";
 
@@ -36,21 +39,53 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}) {
+}): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "site" });
+  const base = getSiteUrl();
+  const title = t("name");
+  const description = t("description");
+  const ogLocale =
+    locale === "fa-AF" ? "fa_AF" : locale === "ps" ? "ps" : "en_US";
+
   return {
+    metadataBase: new URL(base),
     title: {
-      default: t("name"),
-      template: `%s | ${t("name")}`,
+      default: title,
+      template: `%s | ${title}`,
     },
-    description: t("description"),
+    description,
+    alternates: {
+      canonical: `/${locale}`,
+      languages: Object.fromEntries(
+        locales.map((code) => [code, `/${code}`]),
+      ),
+    },
     openGraph: {
-      title: t("name"),
-      description: t("description"),
-      locale,
+      title,
+      description,
+      url: `/${locale}`,
+      siteName: title,
+      locale: ogLocale,
       type: "website",
-      siteName: t("name"),
+      images: [
+        {
+          url: "/og.jpg",
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/og.jpg"],
+    },
+    robots: {
+      index: true,
+      follow: true,
     },
   };
 }
@@ -69,6 +104,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const dir = isRtl(locale) ? "rtl" : "ltr";
   const t = await getTranslations({ locale, namespace: "nav" });
+  const siteT = await getTranslations({ locale, namespace: "site" });
 
   return (
     <html
@@ -79,9 +115,15 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider messages={messages}>
           <SmoothScrollProvider>
+            <JsonLd locale={locale} description={siteT("description")} />
             <a href="#main" className="skip-link">
               {t("skipToContent")}
             </a>
+            {site.isDemo ? (
+              <div className="demo-banner" role="note">
+                {siteT("demoBadge")}
+              </div>
+            ) : null}
             <Header />
             <main id="main">{children}</main>
             <Footer />

@@ -21,6 +21,13 @@
   margin-block-end: 1rem;
 }
 
+.demoNote {
+  margin-block-end: 1.25rem;
+  color: var(--color-mist);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
 .panel {
   display: grid;
   gap: var(--space-lg);

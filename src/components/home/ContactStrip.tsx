@@ -31,6 +31,9 @@ export async function ContactStrip() {
             title={t("contact.title")}
           />
         </Reveal>
+        {site.isDemo ? (
+          <p className={styles.demoNote}>{t("contact.demoContactNote")}</p>
+        ) : null}
         <div className={styles.grid}>
           <Reveal>
             {hasAnyDetail ? (
@@ -52,7 +55,11 @@ export async function ContactStrip() {
                 {showPhone ? (
                   <div className={styles.item}>
                     <dt>{t("contact.phone")}</dt>
-                    <dd>{site.phone}</dd>
+                    <dd>
+                      <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}>
+                        {site.phone}
+                      </a>
+                    </dd>
                   </div>
                 ) : null}
                 {showWhatsapp ? (

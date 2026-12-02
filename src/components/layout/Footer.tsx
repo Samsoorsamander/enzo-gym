@@ -27,6 +27,9 @@ export async function Footer() {
               ENZO <span>GYM</span>
             </p>
             <p className={styles.tagline}>{t("site.tagline")}</p>
+            {site.isDemo ? (
+              <p className={styles.demo}>{t("footer.demoCredit")}</p>
+            ) : null}
           </div>
           <nav className={styles.nav} aria-label={t("nav.contact")}>
             {mainNav.map((item) => (
@@ -63,6 +66,7 @@ export async function Footer() {
           <p>
             © {site.copyrightYear} {t("site.name")}. {t("footer.rights")}
           </p>
+          {site.isDemo ? <p>{t("site.demoBadge")}</p> : null}
         </div>
       </Container>
     </footer>

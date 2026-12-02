@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getSiteUrl } from "@/content/site";
 import { locales } from "@/i18n/routing";
 
 const paths = [
@@ -13,7 +14,7 @@ const paths = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://enzo-gym.example";
+  const base = getSiteUrl();
   const entries: MetadataRoute.Sitemap = [];
 
   for (const locale of locales) {
@@ -23,6 +24,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: new Date(),
         changeFrequency: path === "" ? "weekly" : "monthly",
         priority: path === "" ? 1 : 0.7,
+        alternates: {
+          languages: Object.fromEntries(
+            locales.map((code) => [code, `${base}/${code}${path}`]),
+          ),
+        },
       });
     }
   }

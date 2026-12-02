@@ -29,6 +29,14 @@ html[dir="rtl"] .item dt {
   color: var(--color-bone);
 }
 
+.demoNote {
+  max-width: 40rem;
+  margin-block-end: var(--space-lg);
+  color: var(--color-mist);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
 .pending {
   max-width: 32rem;
   color: var(--color-mist);

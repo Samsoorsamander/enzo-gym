@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ENZO GYM">
+  <rect width="64" height="64" fill="#090909"/>
+  <rect x="6" y="6" width="52" height="52" fill="none" stroke="#ff4d1c" stroke-width="2"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-size="28" font-weight="700" fill="#f4f1eb" letter-spacing="1">E</text>
+</svg>

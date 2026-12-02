@@ -17,6 +17,7 @@ export async function TrainersPreview({
 }) {
   const t = await getTranslations();
   const isPage = variant === "page";
+  const list = isPage ? trainers : trainers.slice(0, 4);
 
   return (
     <section className={styles.section}>
@@ -30,27 +31,40 @@ export async function TrainersPreview({
           </Reveal>
         )}
         <Reveal>
-          <p className={styles.pending}>{t("trainers.pendingNote")}</p>
+          <p className={styles.pending}>{t("trainers.sampleNote")}</p>
         </Reveal>
         <div className={styles.grid}>
-          {trainers.map((item, index) => (
-            <Reveal key={item.id} delay={index * 0.05}>
-              <article className={styles.card}>
-                <div className={styles.media}>
-                  <SmartImage
-                    id={item.imageId as ImageId}
-                    fill
-                    sizes="(max-width: 640px) 100vw, 25vw"
-                  />
-                </div>
-                <div className={styles.copy}>
-                  <h3 className={`text-h3 ${styles.name}`}>{t(item.nameKey)}</h3>
-                  <p className={styles.specialty}>{t(item.specialtyKey)}</p>
-                  <p className={styles.experience}>{t(item.experienceKey)}</p>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+          {list.map((item, index) => {
+            const specialties = t.raw(item.specialtiesKey) as string[];
+            return (
+              <Reveal key={item.id} delay={index * 0.05}>
+                <article className={styles.card}>
+                  <div className={styles.media}>
+                    <SmartImage
+                      id={item.imageId as ImageId}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 25vw"
+                    />
+                  </div>
+                  <div className={styles.copy}>
+                    <h3 className={`text-h3 ${styles.name}`}>
+                      {t(item.nameKey)}
+                    </h3>
+                    <p className={styles.specialty}>{t(item.titleKey)}</p>
+                    {isPage ? (
+                      <p className={styles.bio}>{t(item.bioKey)}</p>
+                    ) : null}
+                    <ul className={styles.tags}>
+                      {specialties.map((tag) => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+                    <p className={styles.experience}>{t(item.experienceKey)}</p>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
         <div className={styles.cta}>
           {isPage ? (

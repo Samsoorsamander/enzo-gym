@@ -40,6 +40,9 @@ export default async function ContactPage({
   const showMap = isConfigured(site.mapEmbedUrl);
   const hasAnyDetail =
     showAddress || showPhone || showWhatsapp || showEmail || showHours;
+  const whatsappHref = showWhatsapp
+    ? `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`
+    : "";
 
   return (
     <>
@@ -57,11 +60,17 @@ export default async function ContactPage({
                   {t("contact.inviteTitle")}
                 </h2>
                 <p className={styles.inviteBody}>{t("contact.inviteBody")}</p>
+                {site.isDemo ? (
+                  <p className={styles.demoNote}>{t("contact.demoContactNote")}</p>
+                ) : null}
                 <h3 className={`text-h3 ${styles.formHeading}`}>
                   {t("contact.formTitle")}
                 </h3>
                 <ContactForm />
                 <div className={styles.actions}>
+                  {showWhatsapp ? (
+                    <Button href={whatsappHref}>{t("contact.whatsappCta")}</Button>
+                  ) : null}
                   <Button href="/membership" variant="secondary">
                     {t("nav.joinNow")}
                   </Button>
@@ -95,7 +104,11 @@ export default async function ContactPage({
                     {showPhone ? (
                       <div className={styles.item}>
                         <dt>{t("contact.phone")}</dt>
-                        <dd>{site.phone}</dd>
+                        <dd>
+                          <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}>
+                            {site.phone}
+                          </a>
+                        </dd>
                       </div>
                     ) : null}
                     {showWhatsapp ? (
@@ -107,7 +120,9 @@ export default async function ContactPage({
                     {showEmail ? (
                       <div className={styles.item}>
                         <dt>{t("contact.email")}</dt>
-                        <dd>{site.email}</dd>
+                        <dd>
+                          <a href={`mailto:${site.email}`}>{site.email}</a>
+                        </dd>
                       </div>
                     ) : null}
                     {showHours ? (

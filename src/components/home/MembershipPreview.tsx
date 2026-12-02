@@ -29,7 +29,7 @@ export async function MembershipPreview({
           </Reveal>
         )}
         <Reveal>
-          <p className={styles.priceNote}>{t("membership.pricePending")}</p>
+          <p className={styles.priceNote}>{t("membership.samplePricingNote")}</p>
         </Reveal>
         <div className={styles.grid}>
           {membershipPlans.map((plan, index) => {
@@ -46,14 +46,18 @@ export async function MembershipPreview({
                   <div>
                     <p className={styles.price}>{t(plan.priceKey)}</p>
                     <p className={styles.period}>{t(plan.periodKey)}</p>
+                    <p className={styles.duration}>{t(plan.durationKey)}</p>
                   </div>
                   <ul className={styles.benefits}>
                     {benefits.map((benefit) => (
                       <li key={benefit}>{benefit}</li>
                     ))}
                   </ul>
-                  <Button href="/contact" variant={plan.featured ? "primary" : "secondary"}>
-                    {t("membership.join")}
+                  <Button
+                    href="/contact"
+                    variant={plan.featured ? "primary" : "secondary"}
+                  >
+                    {t(plan.ctaKey)}
                   </Button>
                 </article>
               </Reveal>

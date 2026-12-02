@@ -65,6 +65,11 @@ export default async function FacilitiesPage({
                         {t(item.titleKey)}
                       </h2>
                       <p className={styles.body}>{t(item.descriptionKey)}</p>
+                      <ul className={styles.features}>
+                        {(t.raw(item.featuresKey) as string[]).map((feature) => (
+                          <li key={feature}>{feature}</li>
+                        ))}
+                      </ul>
                     </div>
                   </article>
                 </Reveal>

@@ -1,36 +1,22 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+import styles from "./system.module.css";
+
 export default function Error({
   reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useTranslations("errors");
+
   return (
-    <div
-      style={{
-        minHeight: "60vh",
-        display: "grid",
-        placeItems: "center",
-        gap: "1rem",
-        padding: "2rem",
-        paddingTop: "calc(var(--header-height) + 2rem)",
-        textAlign: "center",
-      }}
-    >
-      <h1 className="text-h2">Something went wrong</h1>
-      <button
-        type="button"
-        onClick={reset}
-        style={{
-          minHeight: 48,
-          padding: "0.75rem 1.25rem",
-          background: "var(--color-bone)",
-          color: "var(--color-void)",
-          fontWeight: 600,
-        }}
-      >
-        Try again
+    <div className={styles.wrap}>
+      <h1 className={`text-h2 ${styles.title}`}>{t("errorTitle")}</h1>
+      <p className={styles.body}>{t("errorBody")}</p>
+      <button type="button" className={styles.button} onClick={reset}>
+        {t("errorRetry")}
       </button>
     </div>
   );

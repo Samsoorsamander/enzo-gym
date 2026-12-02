@@ -8,7 +8,7 @@ import styles from "./ContactForm.module.css";
 
 export function ContactForm() {
   const t = useTranslations("contact");
-  const [status, setStatus] = useState<"idle" | "error" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "error" | "draft">("idle");
   const emailReady = isConfigured(site.email);
   const whatsappReady = isConfigured(site.whatsapp);
   const whatsappHref = whatsappReady
@@ -38,16 +38,17 @@ export function ContactForm() {
       return;
     }
 
-    const subject = encodeURIComponent(`ENZO GYM inquiry from ${name}`);
+    const subject = encodeURIComponent(`ENZO GYM demo inquiry from ${name}`);
     const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\n${message}`,
+      `Name: ${name}\nEmail: ${email}\n\n${message}\n\n(This draft was opened from the ENZO GYM demo website.)`,
     );
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
-    setStatus("success");
+    setStatus("draft");
   };
 
   return (
     <div className={styles.wrap}>
+      <p className={styles.demoNote}>{t("formDemoNote")}</p>
       {emailReady ? (
         <form className={styles.form} onSubmit={onSubmit} noValidate>
           <div className={styles.field}>
@@ -81,7 +82,7 @@ export function ContactForm() {
               {t("error")}
             </p>
           ) : null}
-          {status === "success" ? (
+          {status === "draft" ? (
             <p className={`${styles.status} ${styles.success}`} role="status">
               {t("success")}
             </p>

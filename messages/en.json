@@ -2,7 +2,9 @@
   "site": {
     "name": "ENZO GYM",
     "tagline": "Cinematic power. Disciplined training.",
-    "description": "ENZO GYM is a premium fitness experience built on strength, precision, and real athletic culture."
+    "description": "ENZO GYM is a premium fitness experience built on strength, precision, and real athletic culture.",
+    "demoBadge": "Demo website by Radefy Systems",
+    "demoNotice": "This is a portfolio demo by Radefy Systems showcasing gym website quality. All content, names, and prices are sample material for illustration."
   },
   "nav": {
     "home": "Home",
@@ -43,23 +45,48 @@
     "items": {
       "strength": {
         "title": "Strength Training",
-        "description": "Racks, platforms, and machines arranged for progressive strength work — heavy lifts with room to move and focus."
-      },
-      "cardio": {
-        "title": "Cardio",
-        "description": "A dedicated conditioning zone for steady endurance, intervals, and performance cardio between lifts."
+        "description": "Racks, platforms, and machines arranged for progressive strength work — heavy lifts with room to move and focus.",
+        "features": [
+          "Competition-ready power racks and platforms",
+          "Calibrated plates and specialty bars",
+          "Dedicated heavy-lift lanes with clear floor space"
+        ]
       },
       "freeWeights": {
         "title": "Free Weights",
-        "description": "Dumbbells, barbells, and plate-loaded stations for free-range training without the crowd noise."
+        "description": "Dumbbells, barbells, and plate-loaded stations for free-range training without the crowd noise.",
+        "features": [
+          "Full dumbbell range for progressive loading",
+          "Plate-loaded stations and adjustable benches",
+          "Open lanes for controlled free-weight work"
+        ]
+      },
+      "cardio": {
+        "title": "Cardio",
+        "description": "A dedicated conditioning zone for steady endurance, intervals, and performance cardio between lifts.",
+        "features": [
+          "Treadmills, bikes, and rower stations",
+          "Interval-ready cardio with clear sightlines",
+          "Quiet zone for focused conditioning blocks"
+        ]
       },
       "functional": {
         "title": "Functional Training",
-        "description": "Open floor space for athletic movement, conditioning circuits, and sport-ready sessions."
+        "description": "Open floor space for athletic movement, conditioning circuits, and sport-ready sessions.",
+        "features": [
+          "Turf and open-floor movement space",
+          "Kettlebells, sleds, and battle ropes",
+          "Circuit stations for athletic conditioning"
+        ]
       },
       "recovery": {
         "title": "Recovery",
-        "description": "A quieter corner for mobility, stretch work, and the cool-down that keeps you training tomorrow."
+        "description": "A quieter corner for mobility, stretch work, and the cool-down that keeps you training tomorrow.",
+        "features": [
+          "Mobility mats and stretch space",
+          "Foam rollers and recovery tools",
+          "Low-stimulus cool-down environment"
+        ]
       }
     }
   },
@@ -94,27 +121,51 @@
     "label": "Coaches",
     "title": "Guided by specialists",
     "cta": "Meet the team",
-    "pendingNote": "Named coach profiles will be published once the roster is confirmed.",
+    "sampleNote": "Sample demo coach profiles for illustration.",
     "items": {
       "t1": {
-        "name": "Strength coaching",
-        "specialty": "Barbell technique, progressive loading, and solid foundations",
-        "experience": "Named coach profiles will be published once confirmed."
+        "name": "Alex Rivera",
+        "title": "Strength Coach",
+        "bio": "Alex builds barbell foundations with clean technique and progressive loading. Sessions stay focused on form, intent, and measurable strength gains. Sample demo coach profile for this portfolio site.",
+        "specialties": [
+          "Barbell technique",
+          "Progressive strength",
+          "Powerlifting fundamentals"
+        ],
+        "experience": "Sample: 8+ years coaching experience"
       },
       "t2": {
-        "name": "Conditioning coaching",
-        "specialty": "Endurance, intervals, and work capacity",
-        "experience": "Named coach profiles will be published once confirmed."
+        "name": "Maya Chen",
+        "title": "Conditioning Coach",
+        "bio": "Maya designs conditioning blocks that raise work capacity without wasting effort. Expect precise intervals, smart recovery, and training that supports your lifts. Sample demo coach profile for this portfolio site.",
+        "specialties": [
+          "Interval conditioning",
+          "Work capacity",
+          "Athletic endurance"
+        ],
+        "experience": "Sample: 6+ years coaching experience"
       },
       "t3": {
-        "name": "Hypertrophy coaching",
-        "specialty": "Muscle-building structure and training density",
-        "experience": "Named coach profiles will be published once confirmed."
+        "name": "Jordan Hale",
+        "title": "Hypertrophy Coach",
+        "bio": "Jordan structures muscle-building programs around density, tempo, and progressive volume. Every session is deliberate — no filler sets, only purposeful work. Sample demo coach profile for this portfolio site.",
+        "specialties": [
+          "Hypertrophy programming",
+          "Training density",
+          "Physique development"
+        ],
+        "experience": "Sample: 7+ years coaching experience"
       },
       "t4": {
-        "name": "Performance coaching",
-        "specialty": "Athletic power, movement quality, and readiness",
-        "experience": "Named coach profiles will be published once confirmed."
+        "name": "Samira Nazari",
+        "title": "Performance Coach",
+        "bio": "Samira coaches athletic power, movement quality, and readiness for sport and life. Programming blends strength, speed, and mobility into one coherent system. Sample demo coach profile for this portfolio site.",
+        "specialties": [
+          "Athletic performance",
+          "Movement quality",
+          "Speed & power"
+        ],
+        "experience": "Sample: 9+ years coaching experience"
       }
     }
   },
@@ -129,57 +180,71 @@
     "cta": "View membership",
     "featured": "Most popular",
     "join": "Join plan",
-    "pricePending": "Current rates are shared on request — contact the team for the latest options.",
+    "samplePricingNote": "Sample demo prices — customize for your gym.",
     "plans": {
-      "monthly": {
-        "title": "Monthly",
-        "price": "On request",
+      "starter": {
+        "title": "Starter",
+        "price": "$49",
         "period": "/ month",
+        "duration": "Billed monthly",
         "benefits": [
-          "Access to the training floor",
-          "Orientation on how the gym runs",
+          "Full floor access during open hours",
+          "New member orientation",
+          "Access to cardio and free-weight zones",
           "Flexible month-to-month commitment"
-        ]
+        ],
+        "cta": "Inquire about Starter"
       },
-      "threeMonth": {
-        "title": "3 Months",
-        "price": "On request",
-        "period": "/ 3 months",
+      "pro": {
+        "title": "Pro",
+        "price": "$79",
+        "period": "/ month",
+        "duration": "Billed monthly",
         "benefits": [
-          "Access to the training floor",
-          "A steadier training rhythm",
-          "Plan discussion with the team"
-        ]
+          "Everything in Starter",
+          "Two coach check-ins each month",
+          "Priority booking for group sessions",
+          "Program guidance for your goals"
+        ],
+        "cta": "Inquire about Pro"
       },
-      "sixMonth": {
-        "title": "6 Months",
-        "price": "On request",
-        "period": "/ 6 months",
+      "elite": {
+        "title": "Elite",
+        "price": "$119",
+        "period": "/ month",
+        "duration": "Billed monthly",
         "benefits": [
-          "Access to the training floor",
-          "Longer runway for real progress",
-          "Check-ins to keep training on track"
-        ]
-      },
-      "annual": {
-        "title": "Annual",
-        "price": "On request",
-        "period": "/ year",
-        "benefits": [
-          "Access to the training floor",
-          "Best long-term commitment option",
-          "Priority when speaking with the team"
-        ]
+          "Everything in Pro",
+          "Weekly personal coaching sessions",
+          "Customized training roadmap",
+          "Priority support from the coaching team"
+        ],
+        "cta": "Inquire about Elite"
       }
     }
   },
   "testimonials": {
     "label": "Members",
     "title": "Voices from the floor",
-    "note": "Member stories will appear here once they are verified and approved.",
-    "emptyTitle": "Stories coming soon",
-    "emptyBody": "We only publish real member experiences. Check back after verified stories are ready.",
-    "cta": "Talk to the team"
+    "note": "Sample demo testimonials for website illustration — not genuine reviews.",
+    "demoLabel": "Demo quote",
+    "items": {
+      "t1": {
+        "quote": "The floor feels intentional. Every session has space, focus, and coaches who actually care about form.",
+        "name": "Daniel",
+        "role": "Demo member — strength training"
+      },
+      "t2": {
+        "quote": "I came for the atmosphere and stayed for the programming. Clear goals, hard work, no wasted noise.",
+        "name": "Leila",
+        "role": "Demo member — conditioning"
+      },
+      "t3": {
+        "quote": "Premium without the gimmicks. Dark, serious, and built for people who show up to train.",
+        "name": "Marcus",
+        "role": "Demo member — hypertrophy"
+      }
+    }
   },
   "motivational": {
     "quote": "Discipline is the difference.",
@@ -208,28 +273,31 @@
     "address": "Address",
     "phone": "Phone",
     "whatsapp": "WhatsApp",
+    "email": "Email",
     "hours": "Opening hours",
     "weekdays": "Weekdays",
     "weekend": "Weekend",
+    "demoContactNote": "Sample demo contact details for illustration.",
     "mapPending": "Map and directions will be published once the location details are confirmed.",
     "detailsPending": "Address, phone, and hours will be listed here once confirmed by the team.",
     "socialLabel": "Follow ENZO GYM",
     "formTitle": "Send a message",
+    "formDemoNote": "Demo inquiry — opens your email client. No messages are stored on this site.",
     "formUnavailable": "Contact form unavailable",
     "formUnavailableBody": "Direct messaging is not live yet. Reach out by phone or WhatsApp once those details are published, or check back soon.",
     "name": "Name",
-    "email": "Email",
     "message": "Message",
     "submit": "Send via email",
     "whatsappCta": "Chat on WhatsApp",
-    "success": "Your email client should open with the message ready.",
+    "success": "Your email client should open with a draft message.",
     "error": "Please complete all fields.",
     "inviteTitle": "Ready to train?",
     "inviteBody": "Tell us what you want to work on. We will help you find the right path onto the floor."
   },
   "footer": {
     "rights": "All rights reserved.",
-    "detailsPending": "Business contact details will appear here once confirmed."
+    "detailsPending": "Business contact details will appear here once confirmed.",
+    "demoCredit": "A Radefy Systems website demo."
   },
   "pages": {
     "about": {
@@ -265,11 +333,11 @@
     },
     "trainers": {
       "title": "Trainers",
-      "intro": "Coaching focus areas that cover strength, conditioning, hypertrophy, and performance. Named coach profiles will follow once the roster is confirmed."
+      "intro": "Sample demo coach profiles covering strength, conditioning, hypertrophy, and performance — illustrative for this Radefy Systems portfolio site."
     },
     "membership": {
       "title": "Membership",
-      "intro": "Choose a commitment that fits your rhythm. Current rates are available on request from the team."
+      "intro": "Sample demo membership plans with illustrative pricing. Customize titles, rates, and benefits for your gym."
     },
     "gallery": {
       "title": "Gallery",
@@ -278,8 +346,16 @@
     },
     "contact": {
       "title": "Contact",
-      "intro": "Reach the ENZO GYM team about membership, coaching, or a visit. Full contact details will appear once confirmed."
+      "intro": "Reach the ENZO GYM team about membership, coaching, or a visit. Sample demo contact details are shown for illustration."
     }
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The page you are looking for does not exist or has moved.",
+    "notFoundCta": "Back to home",
+    "errorTitle": "Something went wrong",
+    "errorBody": "An unexpected error occurred. Please try again.",
+    "errorRetry": "Try again"
   },
   "images": {
     "heroMain": "Athlete training with free weights in a dark premium gym",
@@ -294,10 +370,10 @@
     "programWeightLoss": "High-intensity training for conditioning",
     "programSc": "Strength and conditioning barbell work",
     "programGroup": "Group fitness training session",
-    "trainer1": "Athlete under a loaded barbell in a focused strength session",
-    "trainer2": "Conditioning work on the open training floor",
-    "trainer3": "Controlled hypertrophy lifting with free weights",
-    "trainer4": "Performance training with athletic movement on the floor",
+    "trainer1": "Sample coach Alex Rivera — strength coaching portrait",
+    "trainer2": "Sample coach Maya Chen — conditioning coaching portrait",
+    "trainer3": "Sample coach Jordan Hale — hypertrophy coaching portrait",
+    "trainer4": "Sample coach Samira Nazari — performance coaching portrait",
     "gallery1": "Wide view of the gym floor",
     "gallery2": "Barbell and plates detail",
     "gallery3": "Gym interior architecture",

@@ -1,31 +1,42 @@
 /**
- * Business details — leave empty until real Enzo Gym information is provided.
- * Use `isConfigured()` before rendering contact, hours, social, or map data.
+ * Central demo configuration for ENZO GYM.
+ * Customize brand, contact, hours, and social here for a real gym client.
+ * All values below are SAMPLE DEMO DATA for Radefy Systems portfolio use.
  */
 
 export const site = {
+  /** Marks the project as a Radefy Systems demonstration website. */
+  isDemo: true,
   name: "ENZO GYM",
   taglineKey: "site.tagline",
-  /** Stable copyright year — avoid `new Date()` in render trees. */
   copyrightYear: 2026,
-  url: "https://enzo-gym.example",
-  email: "",
-  phone: "",
-  whatsapp: "",
+  /**
+   * Canonical site URL. Override with NEXT_PUBLIC_SITE_URL when deploying.
+   * Default targets a typical Vercel demo host until a custom domain exists.
+   */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+    "https://enzo-gym.vercel.app",
+  email: "demo@enzo-gym.example",
+  phone: "+1 (555) 014-2000",
+  whatsapp: "+15550142000",
   address: {
-    line1: "",
-    line2: "",
+    line1: "100 Demo Strength Avenue",
+    line2: "Sample City, Demo Region",
   },
   hours: {
-    weekdays: "",
-    weekend: "",
+    weekdays: "06:00 – 23:00",
+    weekend: "08:00 – 22:00",
   },
   social: {
-    instagram: "",
-    facebook: "",
-    youtube: "",
+    instagram: "https://www.instagram.com/",
+    facebook: "https://www.facebook.com/",
+    youtube: "https://www.youtube.com/",
   },
+  /** Leave empty to hide the map embed on contact surfaces. */
   mapEmbedUrl: "",
+  /** Toggle homepage + page testimonials section. */
+  showTestimonials: true,
 } as const;
 
 export type SiteSocialKey = keyof typeof site.social;
@@ -50,4 +61,8 @@ export function configuredSocial(): Array<{ key: SiteSocialKey; href: string }> 
   return (Object.keys(site.social) as SiteSocialKey[])
     .map((key) => ({ key, href: site.social[key] }))
     .filter((item) => isConfigured(item.href));
+}
+
+export function getSiteUrl(): string {
+  return site.url;
 }

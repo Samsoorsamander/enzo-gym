@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
+import { getSiteUrl } from "@/content/site";
 
 export default function robots(): MetadataRoute.Robots {
+  const base = getSiteUrl();
   return {
     rules: {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://enzo-gym.example/sitemap.xml",
+    sitemap: `${base}/sitemap.xml`,
   };
 }
