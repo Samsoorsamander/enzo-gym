@@ -43,7 +43,7 @@ export async function TrainersPreview({
                     <SmartImage
                       id={item.imageId as ImageId}
                       fill
-                      sizes="(max-width: 640px) 100vw, 25vw"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw"
                     />
                   </div>
                   <div className={styles.copy}>

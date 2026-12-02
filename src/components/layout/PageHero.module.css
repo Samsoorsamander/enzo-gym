@@ -3,7 +3,7 @@
   min-height: clamp(18rem, 48vw, 28rem);
   display: grid;
   align-items: end;
-  padding-block: calc(var(--header-height) + 2rem) 2.5rem;
+  padding-block: calc(var(--header-offset) + 2rem) 2.5rem;
   overflow: hidden;
 }
 
@@ -12,13 +12,17 @@
   inset: 0;
 }
 
+.media :global(img) {
+  object-position: center 35%;
+}
+
 .overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(9, 9, 9, 0.45),
-    rgba(9, 9, 9, 0.88)
+    rgba(9, 9, 9, 0.4),
+    rgba(9, 9, 9, 0.9)
   );
   z-index: 1;
 }
@@ -31,7 +35,8 @@
 }
 
 .intro {
-  margin-block-start: 0.85rem;
-  max-width: 36rem;
-  color: rgba(244, 241, 235, 0.82);
+  margin-block-start: var(--space-compact);
+  max-width: var(--prose-lead);
+  color: var(--color-bone-soft);
+  line-height: 1.65;
 }

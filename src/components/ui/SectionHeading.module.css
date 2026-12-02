@@ -1,5 +1,5 @@
 .wrap {
-  max-width: 40rem;
+  max-width: var(--prose-wide);
   margin-block-end: var(--space-xl);
 }
 

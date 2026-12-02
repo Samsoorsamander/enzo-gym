@@ -49,13 +49,7 @@ html[dir="rtl"] body {
 }
 
 .section {
-  padding-block: var(--space-2xl);
-}
-
-@media (min-width: 768px) {
-  .section {
-    padding-block: var(--space-3xl);
-  }
+  padding-block: var(--space-section);
 }
 
 .visually-hidden {
@@ -73,6 +67,9 @@ html[dir="rtl"] body {
 .demo-banner {
   position: relative;
   z-index: 110;
+  min-height: var(--demo-offset);
+  display: grid;
+  place-items: center;
   padding: 0.45rem 1rem;
   text-align: center;
   background: var(--color-ember);

@@ -49,7 +49,7 @@ export default async function ContactPage({
       <PageHero
         title={t("pages.contact.title")}
         intro={t("pages.contact.intro")}
-        imageId="about-hero"
+        imageId="membership-hero"
       />
       <section className="section">
         <Container>

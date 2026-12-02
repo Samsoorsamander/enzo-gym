@@ -35,6 +35,11 @@
   font-size: 0.75rem;
 }
 
+html[dir="rtl"] .close {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
 .list {
   display: grid;
   gap: 0.25rem;

@@ -42,8 +42,10 @@ export async function MembershipPreview({
                   {plan.featured ? (
                     <span className={styles.badge}>{t("membership.featured")}</span>
                   ) : null}
-                  <h3 className="text-h3">{t(plan.titleKey)}</h3>
-                  <div>
+                  <h3 className={`text-h3 ${styles.planTitle}`}>
+                    {t(plan.titleKey)}
+                  </h3>
+                  <div className={styles.priceBlock}>
                     <p className={styles.price}>{t(plan.priceKey)}</p>
                     <p className={styles.period}>{t(plan.periodKey)}</p>
                     <p className={styles.duration}>{t(plan.durationKey)}</p>

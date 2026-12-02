@@ -32,6 +32,14 @@ html[dir="rtl"] .button {
   background: var(--color-ember);
   border-color: var(--color-ember);
   color: var(--color-bone);
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary:hover,
+  .secondary:hover {
+    transform: none;
+  }
 }
 
 .secondary {
@@ -43,6 +51,7 @@ html[dir="rtl"] .button {
 .secondary:hover {
   border-color: var(--color-ember);
   color: var(--color-ember);
+  transform: translateY(-1px);
 }
 
 .ghost {

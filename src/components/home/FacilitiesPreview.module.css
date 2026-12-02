@@ -1,5 +1,5 @@
 .section {
-  padding-block: var(--space-2xl);
+  padding-block: var(--space-section);
   background: var(--color-charcoal);
 }
 
@@ -19,7 +19,26 @@
 .media {
   position: relative;
   aspect-ratio: 16 / 10;
-  min-height: 220px;
+  min-height: clamp(12rem, 40vw, 16rem);
+  overflow: hidden;
+}
+
+.media :global(img) {
+  transition: transform var(--media-hover-duration) var(--ease-out);
+}
+
+.item:hover .media :global(img) {
+  transform: scale(var(--media-hover-scale));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media :global(img) {
+    transition: none;
+  }
+
+  .item:hover .media :global(img) {
+    transform: none;
+  }
 }
 
 .copy {
@@ -32,6 +51,7 @@
 
 .description {
   color: var(--color-mist);
+  line-height: 1.65;
 }
 
 .cta {
@@ -40,7 +60,7 @@
 
 @media (min-width: 768px) {
   .item {
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: 1.15fr 1fr;
     align-items: stretch;
   }
 

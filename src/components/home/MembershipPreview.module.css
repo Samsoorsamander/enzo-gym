@@ -1,10 +1,10 @@
 .section {
-  padding-block: var(--space-3xl);
+  padding-block: var(--space-section);
   background: var(--color-charcoal);
 }
 
 .priceNote {
-  max-width: 40rem;
+  max-width: var(--prose-wide);
   margin-block-end: var(--space-lg);
   color: var(--color-mist);
   line-height: 1.6;
@@ -13,25 +13,58 @@
 .grid {
   display: grid;
   gap: var(--space-md);
+  align-items: stretch;
+}
+
+.grid > * {
+  height: 100%;
+  min-height: 0;
 }
 
 .card {
   position: relative;
+  height: 100%;
   padding: var(--space-lg);
   background: var(--color-void);
   border: 1px solid var(--color-line);
   display: grid;
-  gap: 1rem;
+  gap: var(--space-sm);
+  align-content: start;
+  transition:
+    border-color 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
 }
 
 .featured {
   border-color: var(--color-ember);
+  background: linear-gradient(
+    165deg,
+    rgba(255, 77, 28, 0.12) 0%,
+    var(--color-void) 42%
+  );
+  box-shadow: 0 0 0 1px rgba(255, 77, 28, 0.25);
+}
+
+@media (min-width: 1024px) {
+  .featured {
+    transform: translateY(-0.35rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured {
+    transform: none;
+  }
 }
 
 .badge {
   position: absolute;
   inset-block-start: 1rem;
   inset-inline-end: 1rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid rgba(255, 77, 28, 0.45);
+  background: rgba(9, 9, 9, 0.65);
   font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -44,15 +77,31 @@ html[dir="rtl"] .badge {
   letter-spacing: 0.02em;
 }
 
+.planTitle {
+  padding-inline-end: 5.5rem;
+  margin: 0;
+}
+
+.priceBlock {
+  display: grid;
+  gap: 0.2rem;
+  padding-block: 0.35rem 0.15rem;
+  border-block-end: 1px solid var(--color-line);
+  padding-block-end: var(--space-sm);
+}
+
 .price {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1;
+  font-size: clamp(2.4rem, 5.5vw, 3.4rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  color: var(--color-bone);
 }
 
 html[dir="rtl"] .price {
   font-family: var(--font-arabic);
   font-weight: 700;
+  letter-spacing: 0;
 }
 
 .period {
@@ -61,20 +110,26 @@ html[dir="rtl"] .price {
 }
 
 .duration {
-  margin-block-start: 0.25rem;
   color: var(--color-mist);
   font-size: 0.8rem;
 }
 
 .benefits {
   display: grid;
-  gap: 0.55rem;
+  gap: 0.65rem;
   color: var(--color-mist);
+  margin-block: 0.25rem;
 }
 
 .benefits li {
   padding-inline-start: 0.9rem;
   border-inline-start: 2px solid var(--color-ember);
+  line-height: 1.45;
+}
+
+.card :global(a),
+.card :global(button) {
+  margin-block-start: auto;
 }
 
 .cta {

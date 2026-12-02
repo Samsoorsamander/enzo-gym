@@ -4,7 +4,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  padding-block: var(--space-3xl);
+  padding-block: var(--space-section);
 }
 
 .media {

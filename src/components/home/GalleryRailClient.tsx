@@ -42,12 +42,23 @@ export function GalleryRailClient({ children }: { children: ReactNode }) {
         const totalScroll = rail.scrollWidth - rail.clientWidth;
         if (totalScroll <= 0) return;
 
+        const rootStyles = getComputedStyle(document.documentElement);
+        const rtl = rootStyles.direction === "rtl";
+        const headerHeight =
+          parseFloat(rootStyles.getPropertyValue("--header-height")) || 72;
+        const demoOffset =
+          parseFloat(rootStyles.getPropertyValue("--demo-offset")) || 0;
+        const headerOffset = headerHeight + demoOffset;
+
         tween = gsap.to(rail, {
-          x: () => -(rail.scrollWidth - rail.clientWidth),
+          x: () => {
+            const distance = rail.scrollWidth - rail.clientWidth;
+            return rtl ? distance : -distance;
+          },
           ease: "none",
           scrollTrigger: {
             trigger: root,
-            start: "top top+=72",
+            start: `top top+=${headerOffset}`,
             end: () => `+=${rail.scrollWidth - rail.clientWidth}`,
             pin: true,
             scrub: 1,

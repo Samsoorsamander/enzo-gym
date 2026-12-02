@@ -6,7 +6,7 @@ export default function Loading() {
         display: "grid",
         placeItems: "center",
         color: "var(--color-mist)",
-        paddingTop: "var(--header-height)",
+        paddingTop: "var(--header-offset)",
       }}
     >
       …

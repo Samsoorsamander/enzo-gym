@@ -1,10 +1,10 @@
 .section {
-  padding-block: var(--space-3xl);
+  padding-block: var(--space-section);
   background: var(--color-charcoal);
 }
 
 .pending {
-  max-width: 40rem;
+  max-width: var(--prose-wide);
   margin-block-end: var(--space-lg);
   color: var(--color-mist);
   line-height: 1.6;
@@ -14,9 +14,18 @@
 .grid {
   display: grid;
   gap: var(--space-md);
+  align-items: stretch;
+}
+
+.grid > * {
+  height: 100%;
+  min-height: 0;
 }
 
 .card {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
   background: var(--color-void);
   border: 1px solid var(--color-line);
   overflow: hidden;
@@ -33,12 +42,22 @@
   overflow: hidden;
 }
 
+.media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 28%;
+  background: linear-gradient(180deg, transparent, rgba(9, 9, 9, 0.55));
+  pointer-events: none;
+  z-index: 1;
+}
+
 .media :global(img) {
-  transition: transform 0.7s var(--ease-out);
+  transition: transform var(--media-hover-duration) var(--ease-out);
 }
 
 .card:hover .media :global(img) {
-  transform: scale(1.04);
+  transform: scale(var(--media-hover-scale));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -54,41 +73,50 @@
 .copy {
   padding: var(--space-md);
   display: grid;
-  gap: 0.55rem;
+  gap: var(--space-xs);
+  align-content: start;
 }
 
 .name {
   margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  letter-spacing: 0.02em;
 }
 
 .specialty {
   color: var(--color-ember);
   font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
 }
 
 .bio {
   color: var(--color-mist);
   font-size: 0.95rem;
-  line-height: 1.6;
+  line-height: 1.65;
+  margin-block-start: 0.15rem;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+  margin-block-start: 0.25rem;
 }
 
 .tags li {
-  padding: 0.3rem 0.55rem;
+  padding: 0.28rem 0.55rem;
   border: 1px solid var(--color-line);
-  color: var(--color-bone);
+  color: rgba(244, 241, 235, 0.88);
   font-size: 0.72rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 
 .experience {
   color: var(--color-mist);
   font-size: 0.85rem;
+  margin-block-start: auto;
+  padding-block-start: 0.35rem;
 }
 
 .cta {
@@ -101,8 +129,9 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1100px) {
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-md);
   }
 }

@@ -6,6 +6,7 @@
   --color-bone: #f4f1eb;
   --color-mist: #888888;
   --color-line: rgba(244, 241, 235, 0.12);
+  --color-bone-soft: rgba(244, 241, 235, 0.82);
 
   --font-display: var(--font-bebas), "Arial Narrow", Impact, sans-serif;
   --font-body: var(--font-manrope), system-ui, sans-serif;
@@ -20,15 +21,31 @@
 
   --space-xs: 0.5rem;
   --space-sm: 1rem;
+  --space-compact: 0.85rem;
   --space-md: 1.5rem;
   --space-lg: 2.5rem;
   --space-xl: 4rem;
   --space-2xl: 6rem;
   --space-3xl: 8rem;
+  --space-section: clamp(3.75rem, 9vw, 8rem);
+
+  --prose-narrow: 32rem;
+  --prose-lead: 36rem;
+  --prose-wide: 42rem;
 
   --header-height: 4.5rem;
+  --demo-offset: 0px;
+  --header-offset: calc(var(--header-height) + var(--demo-offset));
   --container: min(100% - 2.5rem, 1200px);
   --radius: 2px;
+  --map-min-height: clamp(14rem, 40vw, 18rem);
+  --media-hover-scale: 1.04;
+  --media-hover-duration: 0.7s;
+
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+body:has(.demo-banner) {
+  --demo-offset: 1.85rem;
 }

@@ -5,7 +5,7 @@
   align-content: center;
   gap: 1rem;
   padding: 2rem;
-  padding-top: calc(var(--header-height) + 2rem);
+  padding-top: calc(var(--header-offset) + 2rem);
   text-align: center;
 }
 

@@ -34,16 +34,16 @@ export function Reveal({
 
       const tween = gsap.fromTo(
         el,
-        { opacity: 0, y: 28 },
+        { opacity: 0, y: 22 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.9,
+          duration: 0.75,
           delay,
           ease: "power3.out",
           scrollTrigger: {
             trigger: el,
-            start: "top 88%",
+            start: "top 90%",
             toggleActions: "play none none none",
           },
           onComplete: () => {

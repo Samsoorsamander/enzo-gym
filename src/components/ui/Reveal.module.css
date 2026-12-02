@@ -1,5 +1,7 @@
-/* Visible by default so SSR / no-JS / failed animation never hide content. */
+/* Visible by default so SSR / no-JS never hide content permanently.
+   JS animation starts from opacity 0 via GSAP after mount. */
 .root {
+  min-height: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
