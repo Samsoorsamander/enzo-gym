@@ -1,0 +1,50 @@
+.section {
+  padding-block: var(--space-3xl) var(--space-xl);
+  overflow: hidden;
+}
+
+.header {
+  width: var(--container);
+  margin-inline: auto;
+  margin-block-end: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rail {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-inline: max(1.25rem, calc((100vw - 1200px) / 2));
+  padding-block-end: 1rem;
+  -webkit-overflow-scrolling: touch;
+  will-change: transform;
+}
+
+@media (min-width: 900px) {
+  .rail {
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+}
+
+.rail::-webkit-scrollbar {
+  height: 4px;
+}
+
+.rail::-webkit-scrollbar-thumb {
+  background: var(--color-ember);
+}
+
+.slide {
+  flex: 0 0 min(80vw, 28rem);
+  scroll-snap-align: start;
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+}

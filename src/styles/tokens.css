@@ -1,0 +1,34 @@
+:root {
+  --color-void: #090909;
+  --color-charcoal: #171717;
+  --color-ember: #ff4d1c;
+  --color-ember-deep: #d63a0f;
+  --color-bone: #f4f1eb;
+  --color-mist: #888888;
+  --color-line: rgba(244, 241, 235, 0.12);
+
+  --font-display: var(--font-bebas), "Arial Narrow", Impact, sans-serif;
+  --font-body: var(--font-manrope), system-ui, sans-serif;
+  --font-arabic: var(--font-noto-arabic), "Noto Naskh Arabic", serif;
+
+  --text-display: clamp(3.5rem, 12vw, 9rem);
+  --text-h2: clamp(2.25rem, 5vw, 4.5rem);
+  --text-h3: clamp(1.5rem, 2.5vw, 2rem);
+  --text-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --text-label: 0.75rem;
+  --text-button: 0.875rem;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 8rem;
+
+  --header-height: 4.5rem;
+  --container: min(100% - 2.5rem, 1200px);
+  --radius: 2px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+}

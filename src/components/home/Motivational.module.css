@@ -1,0 +1,43 @@
+.section {
+  position: relative;
+  min-height: 70svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding-block: var(--space-3xl);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 9, 9, 0.72);
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  width: var(--container);
+}
+
+.quote {
+  margin-block-end: 1rem;
+}
+
+.sub {
+  color: var(--color-ember);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[dir="rtl"] .sub {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}

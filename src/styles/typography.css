@@ -1,0 +1,84 @@
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+html[dir="rtl"] .font-display-localized {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.15;
+  text-transform: none;
+}
+
+.text-display {
+  font-size: var(--text-display);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+html[dir="rtl"] .text-display {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.1;
+  text-transform: none;
+}
+
+.text-h2 {
+  font-size: var(--text-h2);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+html[dir="rtl"] .text-h2 {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.text-h3 {
+  font-size: var(--text-h3);
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+html[dir="rtl"] .text-h3 {
+  font-family: var(--font-arabic);
+}
+
+.text-body {
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-bone);
+}
+
+.text-muted {
+  color: var(--color-mist);
+}
+
+.text-label {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+}
+
+html[dir="rtl"] .text-label {
+  letter-spacing: 0.04em;
+  text-transform: none;
+}

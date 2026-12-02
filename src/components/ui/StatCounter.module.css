@@ -1,0 +1,34 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  border-block: 1px solid var(--color-line);
+  padding-block: var(--space-xl);
+}
+
+.stat {
+  text-align: center;
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: var(--color-bone);
+  line-height: 1;
+}
+
+html[dir="rtl"] .value {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+}
+
+.label {
+  margin-block-start: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}

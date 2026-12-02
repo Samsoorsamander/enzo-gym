@@ -1,0 +1,316 @@
+{
+  "site": {
+    "name": "ENZO GYM",
+    "tagline": "Cinematic power. Disciplined training.",
+    "description": "ENZO GYM is a premium fitness experience built on strength, precision, and real athletic culture."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "facilities": "Facilities",
+    "programs": "Programs",
+    "trainers": "Trainers",
+    "membership": "Membership",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "joinNow": "Join Now",
+    "exploreGym": "Explore Gym",
+    "skipToContent": "Skip to content"
+  },
+  "locale": {
+    "label": "Language",
+    "en": "English",
+    "ps": "Pashto",
+    "fa-AF": "Dari"
+  },
+  "hero": {
+    "brand": "ENZO GYM",
+    "headline": "Forge your strongest self",
+    "subline": "Premium training space. Real iron. Relentless focus.",
+    "scroll": "Scroll"
+  },
+  "brand": {
+    "label": "The Enzo Standard",
+    "statement": "Train with intention. Move with power. Become unstoppable.",
+    "body": "ENZO GYM is built for athletes who demand more than a template gym — a dark, focused environment where strength is culture and progress is the only metric."
+  },
+  "facilities": {
+    "label": "Facilities",
+    "title": "Built for serious training",
+    "cta": "View all facilities",
+    "items": {
+      "strength": {
+        "title": "Strength Training",
+        "description": "Racks, platforms, and machines arranged for progressive strength work — heavy lifts with room to move and focus."
+      },
+      "cardio": {
+        "title": "Cardio",
+        "description": "A dedicated conditioning zone for steady endurance, intervals, and performance cardio between lifts."
+      },
+      "freeWeights": {
+        "title": "Free Weights",
+        "description": "Dumbbells, barbells, and plate-loaded stations for free-range training without the crowd noise."
+      },
+      "functional": {
+        "title": "Functional Training",
+        "description": "Open floor space for athletic movement, conditioning circuits, and sport-ready sessions."
+      },
+      "recovery": {
+        "title": "Recovery",
+        "description": "A quieter corner for mobility, stretch work, and the cool-down that keeps you training tomorrow."
+      }
+    }
+  },
+  "programs": {
+    "label": "Programs",
+    "title": "Training with purpose",
+    "cta": "Explore programs",
+    "items": {
+      "personal": {
+        "title": "Personal Training",
+        "description": "One-to-one coaching shaped around your goals, form, and the pace that actually sticks."
+      },
+      "muscle": {
+        "title": "Muscle Building",
+        "description": "Hypertrophy-focused programming for size, density, and controlled progressive overload."
+      },
+      "weightLoss": {
+        "title": "Weight Loss",
+        "description": "Structured fat-loss training that pairs hard sessions with clear, measurable checkpoints."
+      },
+      "sc": {
+        "title": "Strength & Conditioning",
+        "description": "Athletic power, speed, and resilience — training that transfers beyond the gym floor."
+      },
+      "group": {
+        "title": "Group Training",
+        "description": "Coach-led sessions with shared energy, clear cues, and a pace that keeps everyone accountable."
+      }
+    }
+  },
+  "trainers": {
+    "label": "Coaches",
+    "title": "Guided by specialists",
+    "cta": "Meet the team",
+    "pendingNote": "Named coach profiles will be published once the roster is confirmed.",
+    "items": {
+      "t1": {
+        "name": "Strength coaching",
+        "specialty": "Barbell technique, progressive loading, and solid foundations",
+        "experience": "Named coach profiles will be published once confirmed."
+      },
+      "t2": {
+        "name": "Conditioning coaching",
+        "specialty": "Endurance, intervals, and work capacity",
+        "experience": "Named coach profiles will be published once confirmed."
+      },
+      "t3": {
+        "name": "Hypertrophy coaching",
+        "specialty": "Muscle-building structure and training density",
+        "experience": "Named coach profiles will be published once confirmed."
+      },
+      "t4": {
+        "name": "Performance coaching",
+        "specialty": "Athletic power, movement quality, and readiness",
+        "experience": "Named coach profiles will be published once confirmed."
+      }
+    }
+  },
+  "gallery": {
+    "label": "Gallery",
+    "title": "Inside the floor",
+    "cta": "Open gallery"
+  },
+  "membership": {
+    "label": "Membership",
+    "title": "Choose your commitment",
+    "cta": "View membership",
+    "featured": "Most popular",
+    "join": "Join plan",
+    "pricePending": "Current rates are shared on request — contact the team for the latest options.",
+    "plans": {
+      "monthly": {
+        "title": "Monthly",
+        "price": "On request",
+        "period": "/ month",
+        "benefits": [
+          "Access to the training floor",
+          "Orientation on how the gym runs",
+          "Flexible month-to-month commitment"
+        ]
+      },
+      "threeMonth": {
+        "title": "3 Months",
+        "price": "On request",
+        "period": "/ 3 months",
+        "benefits": [
+          "Access to the training floor",
+          "A steadier training rhythm",
+          "Plan discussion with the team"
+        ]
+      },
+      "sixMonth": {
+        "title": "6 Months",
+        "price": "On request",
+        "period": "/ 6 months",
+        "benefits": [
+          "Access to the training floor",
+          "Longer runway for real progress",
+          "Check-ins to keep training on track"
+        ]
+      },
+      "annual": {
+        "title": "Annual",
+        "price": "On request",
+        "period": "/ year",
+        "benefits": [
+          "Access to the training floor",
+          "Best long-term commitment option",
+          "Priority when speaking with the team"
+        ]
+      }
+    }
+  },
+  "testimonials": {
+    "label": "Members",
+    "title": "Voices from the floor",
+    "note": "Member stories will appear here once they are verified and approved.",
+    "emptyTitle": "Stories coming soon",
+    "emptyBody": "We only publish real member experiences. Check back after verified stories are ready.",
+    "cta": "Talk to the team"
+  },
+  "motivational": {
+    "quote": "Discipline is the difference.",
+    "sub": "Show up. Lift. Repeat."
+  },
+  "pillars": {
+    "label": "What we stand on",
+    "items": {
+      "strength": {
+        "title": "Strength",
+        "body": "Build force that lasts — progressive work, clean form, and respect for the iron."
+      },
+      "focus": {
+        "title": "Focus",
+        "body": "A quiet intensity on the floor. Fewer distractions, more deliberate sets."
+      },
+      "discipline": {
+        "title": "Discipline",
+        "body": "Consistency over noise. Show up, execute, and let results speak."
+      }
+    }
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Start your Enzo journey",
+    "address": "Address",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "hours": "Opening hours",
+    "weekdays": "Weekdays",
+    "weekend": "Weekend",
+    "mapPending": "Map and directions will be published once the location details are confirmed.",
+    "detailsPending": "Address, phone, and hours will be listed here once confirmed by the team.",
+    "socialLabel": "Follow ENZO GYM",
+    "formTitle": "Send a message",
+    "formUnavailable": "Contact form unavailable",
+    "formUnavailableBody": "Direct messaging is not live yet. Reach out by phone or WhatsApp once those details are published, or check back soon.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "submit": "Send via email",
+    "whatsappCta": "Chat on WhatsApp",
+    "success": "Your email client should open with the message ready.",
+    "error": "Please complete all fields.",
+    "inviteTitle": "Ready to train?",
+    "inviteBody": "Tell us what you want to work on. We will help you find the right path onto the floor."
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "detailsPending": "Business contact details will appear here once confirmed."
+  },
+  "pages": {
+    "about": {
+      "title": "About ENZO GYM",
+      "intro": "ENZO GYM is a premium training house built for people who take strength seriously — dark atmosphere, clear purpose, and a culture that rewards effort.",
+      "philosophyLabel": "Philosophy",
+      "philosophyTitle": "Train like it matters",
+      "philosophyBody": "We believe the gym should feel intentional. Every zone, every session, every cue exists to help you train harder with less noise and more clarity.",
+      "mindsetLabel": "Mindset",
+      "mindsetTitle": "Progress over performance theatre",
+      "mindsetBody": "No empty hype. Show up prepared, respect the floor, and measure yourself against yesterday — not against someone else's highlight reel.",
+      "standardLabel": "Standard",
+      "standardTitle": "The Enzo standard",
+      "standardBody": "Clean space. Focused energy. Coaching that values form and consistency. That is the bar we hold for anyone who trains under this name.",
+      "visualCaption": "The floor where intention meets iron",
+      "ctaTitle": "Step onto the floor",
+      "ctaBody": "Explore how we train, or speak with the team about membership and coaching.",
+      "ctaPrograms": "View programs",
+      "ctaContact": "Contact us"
+    },
+    "facilities": {
+      "title": "Facilities",
+      "intro": "Training zones designed for strength, conditioning, free weights, movement, and recovery — without the clutter of a generic box gym.",
+      "lead": "Walk the floor with purpose. Each area supports a different kind of work so you can lift, condition, and recover in the same visit.",
+      "outroTitle": "Ready to use the floor",
+      "outroBody": "Pair the facilities with a program that matches your goals, or ask about membership when you are ready to commit.",
+      "ctaPrograms": "Explore programs",
+      "ctaMembership": "View membership"
+    },
+    "programs": {
+      "title": "Programs",
+      "intro": "Structured training paths for personal coaching, muscle, fat loss, conditioning, and group sessions — shaped around how you actually want to train."
+    },
+    "trainers": {
+      "title": "Trainers",
+      "intro": "Coaching focus areas that cover strength, conditioning, hypertrophy, and performance. Named coach profiles will follow once the roster is confirmed."
+    },
+    "membership": {
+      "title": "Membership",
+      "intro": "Choose a commitment that fits your rhythm. Current rates are available on request from the team."
+    },
+    "gallery": {
+      "title": "Gallery",
+      "intro": "A look inside the training floor — atmosphere, iron, and the spaces where the work happens.",
+      "lead": "Still frames from the gym: racks, free weights, and the quiet intensity that defines ENZO GYM."
+    },
+    "contact": {
+      "title": "Contact",
+      "intro": "Reach the ENZO GYM team about membership, coaching, or a visit. Full contact details will appear once confirmed."
+    }
+  },
+  "images": {
+    "heroMain": "Athlete training with free weights in a dark premium gym",
+    "brandStory": "Intense barbell training session on the gym floor",
+    "facilityStrength": "Strength training racks and plates",
+    "facilityCardio": "Cardio machines in a modern gym",
+    "facilityFreeWeights": "Dumbbell rack in a free-weight zone",
+    "facilityFunctional": "Functional training with kettlebells",
+    "facilityRecovery": "Calm aisle through a premium gym interior",
+    "programPersonal": "Personal trainer coaching an athlete",
+    "programMuscle": "Athlete performing a muscle-building lift",
+    "programWeightLoss": "High-intensity training for conditioning",
+    "programSc": "Strength and conditioning barbell work",
+    "programGroup": "Group fitness training session",
+    "trainer1": "Athlete under a loaded barbell in a focused strength session",
+    "trainer2": "Conditioning work on the open training floor",
+    "trainer3": "Controlled hypertrophy lifting with free weights",
+    "trainer4": "Performance training with athletic movement on the floor",
+    "gallery1": "Wide view of the gym floor",
+    "gallery2": "Barbell and plates detail",
+    "gallery3": "Gym interior architecture",
+    "gallery4": "Athlete mid-lift",
+    "gallery5": "Cable and machine training zone",
+    "gallery6": "Dumbbell workout moment",
+    "motivationalBg": "Dramatic weightlifting silhouette",
+    "aboutHero": "Atmospheric wide gym photograph",
+    "membershipHero": "Premium gym interior for membership"
+  },
+  "common": {
+    "learnMore": "Learn more",
+    "backHome": "Back to home",
+    "loading": "Loading…"
+  }
+}

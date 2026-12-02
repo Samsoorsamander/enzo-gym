@@ -1,0 +1,30 @@
+.wrap {
+  max-width: 40rem;
+  margin-block-end: var(--space-xl);
+}
+
+.center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.label {
+  display: block;
+  margin-block-end: var(--space-sm);
+}
+
+.title {
+  color: var(--color-bone);
+}
+
+.accent {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin-block-start: var(--space-md);
+  background: var(--color-ember);
+}
+
+.center .accent {
+  margin-inline: auto;
+}

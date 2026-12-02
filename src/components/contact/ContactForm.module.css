@@ -1,0 +1,66 @@
+.wrap {
+  max-width: 36rem;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.unavailable {
+  display: grid;
+  gap: 0.85rem;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-line);
+  background: var(--color-charcoal);
+}
+
+.unavailable p {
+  color: var(--color-mist);
+  line-height: 1.65;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-mist);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  background: var(--color-charcoal);
+  border: 1px solid var(--color-line);
+  color: var(--color-bone);
+  border-radius: var(--radius);
+}
+
+.field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.status {
+  font-size: 0.9rem;
+}
+
+.error {
+  color: #ff8d6e;
+}
+
+.success {
+  color: #9ad67c;
+}

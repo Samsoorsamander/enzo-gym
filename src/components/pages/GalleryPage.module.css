@@ -1,0 +1,91 @@
+.lead {
+  max-width: 40rem;
+  margin-block-end: var(--space-2xl);
+  color: var(--color-mist);
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.7;
+}
+
+.mosaic {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-charcoal);
+  aspect-ratio: 3 / 2;
+}
+
+.tileWide {
+  aspect-ratio: 16 / 9;
+}
+
+.tileTall {
+  aspect-ratio: 3 / 4;
+}
+
+.tile :global(img) {
+  transition: transform 0.7s var(--ease-out);
+}
+
+.tile:hover :global(img),
+.tile:focus-within :global(img) {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile :global(img) {
+    transition: none;
+  }
+
+  .tile:hover :global(img),
+  .tile:focus-within :global(img) {
+    transform: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .tileFeature {
+    grid-column: span 2;
+    aspect-ratio: 21 / 9;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mosaic {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .span7 {
+    grid-column: span 7;
+  }
+
+  .span5 {
+    grid-column: span 5;
+  }
+
+  .span6 {
+    grid-column: span 6;
+  }
+
+  .span4 {
+    grid-column: span 4;
+  }
+
+  .span8 {
+    grid-column: span 8;
+  }
+
+  .tileTall {
+    aspect-ratio: 4 / 5;
+  }
+}
