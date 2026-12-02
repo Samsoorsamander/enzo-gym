@@ -11,9 +11,7 @@ export const trainers = [
     specialtiesKey: "trainers.items.t1.specialties",
     experienceKey: "trainers.items.t1.experience",
     imageId: "trainer-1",
-    social: {
-      instagram: "https://www.instagram.com/",
-    },
+    social: {},
   },
   {
     id: "trainer-2",
@@ -23,9 +21,7 @@ export const trainers = [
     specialtiesKey: "trainers.items.t2.specialties",
     experienceKey: "trainers.items.t2.experience",
     imageId: "trainer-2",
-    social: {
-      instagram: "https://www.instagram.com/",
-    },
+    social: {},
   },
   {
     id: "trainer-3",
@@ -45,8 +41,6 @@ export const trainers = [
     specialtiesKey: "trainers.items.t4.specialties",
     experienceKey: "trainers.items.t4.experience",
     imageId: "trainer-4",
-    social: {
-      instagram: "https://www.instagram.com/",
-    },
+    social: {},
   },
 ] as const;

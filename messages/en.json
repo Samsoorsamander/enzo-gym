@@ -122,7 +122,7 @@
     "label": "Coaches",
     "title": "Guided by specialists",
     "cta": "Meet the team",
-    "sampleNote": "Sample demo coach profiles for illustration.",
+    "sampleNote": "Demo coach profiles for illustration.",
     "items": {
       "t1": {
         "name": "Alex Rivera",
@@ -278,12 +278,18 @@
     "hours": "Opening hours",
     "weekdays": "Weekdays",
     "weekend": "Weekend",
-    "demoContactNote": "Sample demo contact details for illustration.",
-    "mapPending": "Map and directions will be published once the location details are confirmed.",
+    "demoContactNote": "Demo contact details for illustration — replace with the gym’s real info for production.",
+    "mapPending": "Map embed pending — add a Google Maps URL in site settings when the location is confirmed.",
+    "mapTitle": "ENZO GYM location map",
     "detailsPending": "Address, phone, and hours will be listed here once confirmed by the team.",
     "socialLabel": "Follow ENZO GYM",
+    "social": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "youtube": "YouTube"
+    },
     "formTitle": "Send a message",
-    "formDemoNote": "Demo inquiry — opens your email client. No messages are stored on this site.",
+    "formDemoNote": "Demo inquiry — opens your email client. Nothing is stored on this site.",
     "mailtoSubject": "ENZO GYM demo inquiry from {name}",
     "mailtoBody": "Name: {name}\nEmail: {email}\n\n{message}\n\n(This draft was opened from the ENZO GYM demo website. No backend submission occurred.)",
     "formUnavailable": "Contact form unavailable",

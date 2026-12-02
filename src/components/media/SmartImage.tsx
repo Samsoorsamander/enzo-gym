@@ -27,6 +27,12 @@ export async function SmartImage({
   const asset = getImage(id);
   const alt = t(asset.altKey);
 
+  // Next 16 deprecates `priority` in favor of explicit loading/fetchPriority.
+  // Prefer eager+high for LCP candidates instead of preload links when more than
+  // one above-the-fold image may compete across viewports.
+  const loading = priority ? "eager" : undefined;
+  const fetchPriority = priority ? "high" : "auto";
+
   if (fill) {
     return (
       <div className={cx(styles.figure, styles.fill, className)}>
@@ -34,8 +40,8 @@ export async function SmartImage({
           src={asset.src}
           alt={alt}
           fill
-          priority={priority}
-          fetchPriority={priority ? "high" : "auto"}
+          loading={loading}
+          fetchPriority={fetchPriority}
           quality={quality}
           sizes={sizes}
           className={cx(styles.image, imgClassName)}
@@ -51,8 +57,8 @@ export async function SmartImage({
         alt={alt}
         width={asset.width}
         height={asset.height}
-        priority={priority}
-        fetchPriority={priority ? "high" : "auto"}
+        loading={loading}
+        fetchPriority={fetchPriority}
         quality={quality}
         sizes={sizes}
         className={cx(styles.image, imgClassName)}

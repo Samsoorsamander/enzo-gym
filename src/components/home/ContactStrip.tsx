@@ -97,7 +97,7 @@ export async function ContactStrip() {
                   {social.map((item) => (
                     <li key={item.key}>
                       <a href={item.href} target="_blank" rel="noreferrer">
-                        {item.key}
+                        {t(`contact.social.${item.key}`)}
                       </a>
                     </li>
                   ))}
@@ -115,7 +115,7 @@ export async function ContactStrip() {
             {showMap ? (
               <div className={styles.mapFrame}>
                 <iframe
-                  title={t("contact.mapPending")}
+                  title={t("contact.mapTitle")}
                   src={site.mapEmbedUrl}
                   className={styles.iframe}
                   loading="lazy"
@@ -123,7 +123,9 @@ export async function ContactStrip() {
                 />
               </div>
             ) : (
-              <div className={styles.map}>{t("contact.mapPending")}</div>
+              <div className={styles.map} role="note">
+                {t("contact.mapPending")}
+              </div>
             )}
           </Reveal>
         </div>

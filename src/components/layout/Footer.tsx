@@ -50,7 +50,7 @@ export async function Footer() {
                     {social.map((item) => (
                       <li key={item.key}>
                         <a href={item.href} target="_blank" rel="noreferrer">
-                          {item.key}
+                          {t(`contact.social.${item.key}`)}
                         </a>
                       </li>
                     ))}
@@ -66,7 +66,6 @@ export async function Footer() {
           <p>
             © {site.copyrightYear} {t("site.name")}. {t("footer.rights")}
           </p>
-          {site.isDemo ? <p>{t("site.demoBadge")}</p> : null}
         </div>
       </Container>
     </footer>

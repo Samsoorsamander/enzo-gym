@@ -48,9 +48,6 @@ export default async function ContactPage({
   const showMap = isConfigured(site.mapEmbedUrl);
   const hasAnyDetail =
     showAddress || showPhone || showWhatsapp || showEmail || showHours;
-  const whatsappHref = showWhatsapp
-    ? `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`
-    : "";
 
   return (
     <>
@@ -76,9 +73,6 @@ export default async function ContactPage({
                 </h3>
                 <ContactForm />
                 <div className={styles.actions}>
-                  {showWhatsapp ? (
-                    <Button href={whatsappHref}>{t("contact.whatsappCta")}</Button>
-                  ) : null}
                   <Button href="/membership" variant="secondary">
                     {t("nav.joinNow")}
                   </Button>
@@ -163,7 +157,7 @@ export default async function ContactPage({
                       {social.map((item) => (
                         <li key={item.key}>
                           <a href={item.href} target="_blank" rel="noreferrer">
-                            {item.key}
+                            {t(`contact.social.${item.key}`)}
                           </a>
                         </li>
                       ))}
@@ -174,7 +168,7 @@ export default async function ContactPage({
                 {showMap ? (
                   <div className={styles.mapFrame}>
                     <iframe
-                      title={t("contact.mapPending")}
+                      title={t("contact.mapTitle")}
                       src={site.mapEmbedUrl}
                       className={styles.iframe}
                       loading="lazy"
@@ -182,7 +176,9 @@ export default async function ContactPage({
                     />
                   </div>
                 ) : (
-                  <div className={styles.map}>{t("contact.mapPending")}</div>
+                  <div className={styles.map} role="note">
+                    {t("contact.mapPending")}
+                  </div>
                 )}
               </aside>
             </Reveal>

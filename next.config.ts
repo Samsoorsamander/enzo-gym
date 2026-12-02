@@ -6,6 +6,8 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
+    // Next 16 defaults to [75] only — without 70, quality={70} is coerced to 75.
+    qualities: [70, 75],
     deviceSizes: [390, 640, 750, 828, 1080, 1200, 1920],
     imageSizes: [64, 96, 128, 256, 384, 640],
     minimumCacheTTL: 60 * 60 * 24 * 30,

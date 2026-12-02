@@ -68,7 +68,7 @@ export async function TrainersPreview({
         </div>
         <div className={styles.cta}>
           {isPage ? (
-            <Button href="/contact">{t("nav.joinNow")}</Button>
+            <Button href="/membership">{t("nav.joinNow")}</Button>
           ) : (
             <Button href="/trainers" variant="secondary">
               {t("trainers.cta")}

@@ -24,16 +24,18 @@ const bebas = Bebas_Neue({
 
 const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  // 500 unused in the design system — keep 400/600/700 only.
+  weight: ["400", "600", "700"],
   variable: "--font-manrope",
   display: "swap",
   preload: true,
   adjustFontFallback: true,
 });
 
+// Variable axis covers 400/600/700 in one file instead of multiple static cuts.
 const notoArabic = Noto_Naskh_Arabic({
   subsets: ["arabic"],
-  weight: ["400", "600", "700"],
+  weight: "variable",
   variable: "--font-noto-arabic",
   display: "swap",
   preload: false,
@@ -103,7 +105,12 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider messages={messages}>
           <SmoothScrollProvider>
-            <JsonLd locale={locale} description={siteT("description")} />
+            <JsonLd
+              locale={locale}
+              description={
+                site.isDemo ? siteT("demoNotice") : siteT("description")
+              }
+            />
             <a href="#main" className="skip-link">
               {t("skipToContent")}
             </a>

@@ -28,10 +28,14 @@ export const site = {
     weekdays: "06:00 – 23:00",
     weekend: "08:00 – 22:00",
   },
+  /**
+   * Leave empty until the client supplies real profile URLs.
+   * Bare platform homepages are treated as unconfigured.
+   */
   social: {
-    instagram: "https://www.instagram.com/",
-    facebook: "https://www.facebook.com/",
-    youtube: "https://www.youtube.com/",
+    instagram: "",
+    facebook: "",
+    youtube: "",
   },
   /** Leave empty to hide the map embed on contact surfaces. */
   mapEmbedUrl: "",
@@ -41,12 +45,29 @@ export const site = {
 
 export type SiteSocialKey = keyof typeof site.social;
 
+const BARE_SOCIAL_HOMEPAGES = new Set([
+  "https://www.instagram.com",
+  "https://www.instagram.com/",
+  "https://instagram.com",
+  "https://instagram.com/",
+  "https://www.facebook.com",
+  "https://www.facebook.com/",
+  "https://facebook.com",
+  "https://facebook.com/",
+  "https://www.youtube.com",
+  "https://www.youtube.com/",
+  "https://youtube.com",
+  "https://youtube.com/",
+]);
+
 /** True when a string is present and is not a staging placeholder. */
 export function isConfigured(value: string | undefined | null): boolean {
   if (!value) return false;
   const trimmed = value.trim();
   if (!trimmed) return false;
-  return !trimmed.toUpperCase().startsWith("PLACEHOLDER");
+  if (trimmed.toUpperCase().startsWith("PLACEHOLDER")) return false;
+  if (BARE_SOCIAL_HOMEPAGES.has(trimmed.toLowerCase())) return false;
+  return true;
 }
 
 export function hasAddress(): boolean {

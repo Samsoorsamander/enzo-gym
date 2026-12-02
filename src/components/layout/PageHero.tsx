@@ -19,7 +19,7 @@ export async function PageHero({
           fill
           priority
           quality={70}
-          sizes="(max-width: 768px) 100vw, (max-width: 1440px) 1200px, 1600px"
+          sizes="(max-width: 768px) 100vw, (max-width: 1440px) 100vw, 1600px"
         />
         <div className={styles.overlay} />
       </div>

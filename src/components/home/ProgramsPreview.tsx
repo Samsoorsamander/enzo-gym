@@ -30,14 +30,20 @@ export async function ProgramsPreview({
           </Reveal>
         )}
         <div className={styles.grid}>
-          {programs.map((item, index) => (
-            <Reveal key={item.id} delay={index * 0.04}>
+          {programs.map((item, index) => {
+            // On the programs page the short PageHero leaves the first card
+            // above the fold on mobile — it is the LCP element. Avoid lazy-load
+            // and opacity-0 Reveal so paint is not delayed.
+            const prioritize = isPage && index === 0;
+            const card = (
               <article className={styles.card}>
                 <div className={styles.media}>
                   <SmartImage
                     id={item.imageId as ImageId}
                     fill
-                    sizes="(max-width: 640px) 100vw, 33vw"
+                    priority={prioritize}
+                    quality={prioritize ? 70 : undefined}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                   <div className={styles.overlay} />
                 </div>
@@ -48,8 +54,18 @@ export async function ProgramsPreview({
                   <p className={styles.description}>{t(item.descriptionKey)}</p>
                 </div>
               </article>
-            </Reveal>
-          ))}
+            );
+
+            if (prioritize) {
+              return <div key={item.id}>{card}</div>;
+            }
+
+            return (
+              <Reveal key={item.id} delay={index * 0.04}>
+                {card}
+              </Reveal>
+            );
+          })}
         </div>
         <div className={styles.cta}>
           {isPage ? (

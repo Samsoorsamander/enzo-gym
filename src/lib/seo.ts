@@ -52,7 +52,9 @@ export function pageOpenGraph(
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: site.name,
+        alt: site.isDemo
+          ? `${site.name} — Radefy Systems website demo`
+          : site.name,
       },
     ],
   };

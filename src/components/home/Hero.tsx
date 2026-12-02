@@ -42,7 +42,7 @@ export function Hero({ alt }: { alt: string }) {
           src={asset.src}
           alt={alt}
           fill
-          priority
+          loading="eager"
           fetchPriority="high"
           quality={70}
           sizes="(max-width: 640px) 100vw, (max-width: 1200px) 100vw, 1600px"

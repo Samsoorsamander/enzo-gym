@@ -50,7 +50,9 @@ export function ContactForm() {
 
   return (
     <div className={styles.wrap}>
-      <p className={styles.demoNote}>{t("formDemoNote")}</p>
+      {site.isDemo ? (
+        <p className={styles.demoNote}>{t("formDemoNote")}</p>
+      ) : null}
       {emailReady ? (
         <form className={styles.form} onSubmit={onSubmit} noValidate>
           <div className={styles.field}>
